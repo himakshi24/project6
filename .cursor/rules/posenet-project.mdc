@@ -1,0 +1,14 @@
+---
+description: PoseNet demo project - use ml5.js, p5.js; keep browser-only, no backend
+globs: "**/*.js"
+alwaysApply: false
+---
+
+# PoseNet Demo – Project Conventions
+
+- **Stack:** p5.js for canvas/capture, ml5.js for PoseNet. Do not introduce TensorFlow.js directly or other backends.
+- **Environment:** Browser only. No Node server code; no API keys. Dependencies via CDN in index.html.
+- **Structure:** Main logic in sketch.js (setup, draw, pose callback). Keep index.html minimal (title, script tags).
+- **Pose handling:** Use `ml5.poseNet(capture, modelLoaded)` and `posenet.on('pose', receivedPoses)`. Use `poses[0].pose` and `poses[0].skeleton` for keypoints and skeleton.
+- **Drawing:** In draw(), render video first, then keypoints (ellipses), then skeleton (lines), then any overlays (e.g. crown). Check that overlay assets are loaded before drawing.
+- **Security:** No hardcoded API keys, passwords, or secrets. Camera is local only; no upload of video.
